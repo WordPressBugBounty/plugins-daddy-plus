@@ -34,7 +34,36 @@ function daddy_plus_flixita_customize_options($wp_customize)
         'priority' => 2,
 
     )));
+	
+	/*=========================================
+    Date
+    =========================================*/
+    $wp_customize->add_setting('hdr_date_head', array(
+        'capability' => 'edit_theme_options',
+        'sanitize_callback' => 'flixita_sanitize_text',
+    ));
 
+    $wp_customize->add_control('hdr_date_head', array(
+        'type' => 'hidden',
+        'label' => __('Date', 'daddy-plus') ,
+        'section' => 'top_header',
+        'priority' => 2,
+    ));
+
+    // hide/show
+    $wp_customize->add_setting('enable_hdr_date', array(
+        'default' => daddy_plus_flixita_get_default_option( 'enable_hdr_date' ),
+        'capability' => 'edit_theme_options',
+        'sanitize_callback' => 'flixita_sanitize_checkbox',
+    ));
+
+    $wp_customize->add_control(new Flixita_Customize_Toggle_Control($wp_customize, 'enable_hdr_date', array(
+        'label' => __('Enable / Disable ?', 'daddy-plus') ,
+        'section' => 'top_header',
+        'priority' => 2,
+
+    )));
+	
     /*=========================================
     Info 1
     =========================================*/
@@ -105,78 +134,6 @@ function daddy_plus_flixita_customize_options($wp_customize)
         'section' => 'top_header',
         'type' => 'text',
         'priority' => 3,
-    ));
-
-    /*=========================================
-    Info 2
-    =========================================*/
-    $wp_customize->add_setting('hdr_info2_head', array(
-        'capability' => 'edit_theme_options',
-        'sanitize_callback' => 'flixita_sanitize_text',
-    ));
-
-    $wp_customize->add_control('hdr_info2_head', array(
-        'type' => 'hidden',
-        'label' => __('Info 2', 'daddy-plus') ,
-        'section' => 'top_header',
-        'priority' => 4,
-    ));
-
-    // hide/show
-    $wp_customize->add_setting('enable_hdr_info2', array(
-         'default' => daddy_plus_flixita_get_default_option( 'enable_hdr_info2' ),
-        'capability' => 'edit_theme_options',
-        'sanitize_callback' => 'flixita_sanitize_checkbox',
-    ));
-
-    $wp_customize->add_control(new Flixita_Customize_Toggle_Control($wp_customize, 'enable_hdr_info2', array(
-        'label' => __('Enable / Disable ?', 'daddy-plus') ,
-        'section' => 'top_header',
-        'priority' => 5,
-
-    )));
-
-    // icon //
-    $wp_customize->add_setting('hdr_info2_icon', array(
-         'default' => daddy_plus_flixita_get_default_option( 'hdr_info2_icon' ),
-        'sanitize_callback' => 'sanitize_text_field',
-        'capability' => 'edit_theme_options',
-    ));
-	
-	$wp_customize->add_control('hdr_info2_icon', array(
-        'label' => __('Icon', 'daddy-plus') ,
-        'section' => 'top_header',
-        'type' => 'text',
-        'priority' => 6,
-    ));
-
-    //  title //
-    $wp_customize->add_setting('hdr_info2_title', array(
-         'default' => daddy_plus_flixita_get_default_option( 'hdr_info2_title' ),
-        'capability' => 'edit_theme_options',
-        'sanitize_callback' => 'flixita_sanitize_html',
-        'transport' => $selective_refresh,
-    ));
-
-    $wp_customize->add_control('hdr_info2_title', array(
-        'label' => __('Title', 'daddy-plus') ,
-        'section' => 'top_header',
-        'type' => 'text',
-        'priority' => 7,
-    ));
-
-    //  Link //
-    $wp_customize->add_setting('hdr_info2_link', array(
-         'default' => daddy_plus_flixita_get_default_option( 'hdr_info2_link' ),
-        'capability' => 'edit_theme_options',
-        'sanitize_callback' => 'flixita_sanitize_url',
-    ));
-
-    $wp_customize->add_control('hdr_info2_link', array(
-        'label' => __('Link', 'daddy-plus') ,
-        'section' => 'top_header',
-        'type' => 'text',
-        'priority' => 8,
     ));
 
     /*=========================================

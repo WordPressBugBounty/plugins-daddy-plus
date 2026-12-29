@@ -95,6 +95,8 @@ class Daddy_Plus_Customize_Upgrade_Control extends WP_Customize_Control {
 			$upgrade_to_pro_link = 'https://themesdaddy.com/themes/arvity-pro/';
 		}elseif ( 'FlixiMart' == $activate_theme ) {
 			$upgrade_to_pro_link = 'https://themesdaddy.com/themes/fliximart-pro/';	
+		}elseif ( 'Flixita News' == $activate_theme ) {
+			$upgrade_to_pro_link = 'https://themesdaddy.com/themes/flixita-news-pro/';	
 		}else{
 			$upgrade_to_pro_link = 'https://themesdaddy.com/themes/flixita-pro/';
 		}	

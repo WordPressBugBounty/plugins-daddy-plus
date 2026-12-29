@@ -12,7 +12,7 @@ require daddy_plus_plugin_dir . 'inc/flixita-news/theme-settings/flixita-customi
 require daddy_plus_plugin_dir . 'inc/flixita/theme-settings/flixita-panels-and-sections.php';
 require daddy_plus_plugin_dir . 'inc/flixita/theme-settings/flixita-selective-refresh-and-partial.php';
 require daddy_plus_plugin_dir . 'inc/flixita/theme-settings/flixita-default-options.php';
-require daddy_plus_plugin_dir . 'inc/flixita/frontpage/daddy-plus-main-header.php';
+require daddy_plus_plugin_dir . 'inc/flixita-news/frontpage/daddy-plus-main-header.php';
 require daddy_plus_plugin_dir . 'inc/flixita/frontpage/daddy-plus-footer.php';
 
 require daddy_plus_plugin_dir . 'inc/flixita/core.php';

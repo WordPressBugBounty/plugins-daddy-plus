@@ -12,6 +12,7 @@ if ( !function_exists( 'daddy_plus_flixita_get_default_option' ) ):
 
 		$flixita_default_options = array(
 			'enable_top_hdr' => '1',
+			'enable_hdr_date' => '1',
 			'enable_hdr_info1' => '1',
 			'hdr_info1_icon' => 'fa-envelope',
 			'hdr_info1_title' => __('info@example.com', 'daddy-plus'),

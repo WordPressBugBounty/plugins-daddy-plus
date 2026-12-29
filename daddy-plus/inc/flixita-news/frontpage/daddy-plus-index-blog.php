@@ -14,6 +14,7 @@ if($enable_blog=='1'):
 		<div class="row">
 			<div class="col-12 wow fadeInUp">
 				<div class="row g-4 blog-wrapper">
+					<div class="<?php if ( is_active_sidebar('frontpage-sidebar-primary') ){ esc_attr_e('col-lg-8 wow fadeInUp','daddy-plus'); } else { esc_attr_e('col-lg-12 wow fadeInUp','daddy-plus'); } ?>">
 					<?php 
 						$flixita_post_args = array( 'post_type' => 'post', 'category__in' => $blog_cat, 'posts_per_page' => $blog_num,'post__not_in'=>get_option("sticky_posts")) ; 	
 						
@@ -23,10 +24,16 @@ if($enable_blog=='1'):
 						$i = 0;
 						while($flixita_wp_query->have_posts()):$flixita_wp_query->the_post();
 					?>
-						<div class="col-lg-3 col-md-6 col-12">
-							<?php get_template_part('template-parts/content','page');  ?>
-						</div>
+							<?php get_template_part('template-parts/content','page-ls');  ?>
 					<?php endwhile; } ?>
+					</div>
+					<?php if ( is_active_sidebar( 'frontpage-sidebar-primary' ) ) : ?>
+						<div class="col-lg-4 pl-lg-4">
+							<div class="sidebar">
+								<?php dynamic_sidebar( 'frontpage-sidebar-primary'); ?>
+							 </div>
+						</div>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
